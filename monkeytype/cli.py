@@ -412,7 +412,7 @@ qualname format.""",
         default=False,
         help="Print to stderr the numbers of traces stubs are based on",
     )
-    group = stub_parser.add_mutually_exclusive_group()
+    add_mutually_exclusive_group()
     group.add_argument(
         "--ignore-existing-annotations",
         action="store_const",
