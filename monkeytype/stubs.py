@@ -557,7 +557,7 @@ class ClassStub(Stub):
         parts = [
             f"class {self.name}:",
             *[
-                stub.render(prefix="    ")
+                render(prefix="    ")
                 for stub in sorted(self.attribute_stubs, key=lambda stub: stub.name)
             ],
             *[
