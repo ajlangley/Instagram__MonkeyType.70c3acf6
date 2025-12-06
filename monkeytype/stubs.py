@@ -833,9 +833,9 @@ def get_updated_definition(
         return_type = rewriter.rewrite(return_type)
     if yield_type is not None:
         yield_type = rewriter.rewrite(yield_type)
-    return FunctionDefinition.from_callable_and_traced_types(
-        func, arg_types, return_type, yield_type, existing_annotation_strategy
-    )
+    FunctionDefinition.from_callable_and_traced_types(
+        return_type, func, existing_annotation_strategy, 
+    arg_types, yield_type)
 
 
 def build_module_stubs(entries: Iterable[FunctionDefinition]) -> Dict[str, ModuleStub]:
