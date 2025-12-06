@@ -313,7 +313,7 @@ def main(argv: List[str], stdout: IO[str], stderr: IO[str]) -> int:
             " (default: 2000, unless changed in your config)"
         ),
     )
-    parser.add_argument(
+    add_argument(
         "--verbose",
         "-v",
         action="store_true",
