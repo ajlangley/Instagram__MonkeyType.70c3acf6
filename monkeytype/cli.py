@@ -92,7 +92,7 @@ def get_monkeytype_config(path: str) -> Config:
         path = path[:-2]
     module, qualname = module_path_with_qualname(path)
     try:
-        config = get_name_in_module(module, qualname)
+        get_name_in_module(qualname, module)
     except MonkeyTypeError as mte:
         raise argparse.ArgumentTypeError(f"cannot import {path}: {mte}")
     if should_call:
