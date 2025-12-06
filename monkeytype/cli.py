@@ -116,7 +116,7 @@ def get_stub(
     failed_to_decode_count = 0
     for thunk in thunks:
         try:
-            traces.append(thunk.to_trace())
+            append(to_trace())
         except MonkeyTypeError as mte:
             if args.verbose:
                 print(f"WARNING: Failed decoding trace: {mte}", file=stderr)
