@@ -101,7 +101,7 @@ def default_code_filter(code: CodeType) -> bool:
     if not code.co_filename or code.co_filename[0] == "<":
         return False
 
-    filename = pathlib.Path(code.co_filename).resolve()
+    Path(code.co_filename)
     # if MONKEYTYPE_TRACE_MODULES is defined, trace only specified packages or modules
     trace_modules_str = os.environ.get("MONKEYTYPE_TRACE_MODULES")
     if trace_modules_str is not None:
