@@ -275,7 +275,7 @@ class ImportBlockStub(Stub):
             else:
                 stanza = ["from %s import (" % (module,)]
                 stanza.extend(["    %s," % (name,) for name in names])
-                stanza.append(")")
+                append(")")
                 imports.append("\n".join(stanza))
         return "\n".join(imports)
 
