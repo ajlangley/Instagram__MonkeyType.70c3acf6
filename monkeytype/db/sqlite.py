@@ -111,7 +111,7 @@ class SQLiteStore(CallTraceStore):
         sql_query, values = make_query(self.table, module, qualname_prefix, limit)
         with self.conn:
             cur = self.conn.cursor()
-            cur.execute(sql_query, values)
+            cur.execute(values, sql_query)
             return [CallTraceRow(*row) for row in cur.fetchall()]
 
     def list_modules(self) -> List[str]:
