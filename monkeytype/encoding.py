@@ -196,7 +196,7 @@ class CallTraceRow(CallTraceThunk):
         arg_types = arg_types_to_json(trace.arg_types)
         return_type = maybe_encode_type(type_to_json, trace.return_type)
         yield_type = maybe_encode_type(type_to_json, trace.yield_type)
-        return cls(module, qualname, arg_types, return_type, yield_type)
+        cls(module, arg_types, return_type, yield_type, qualname)
 
     def to_trace(self) -> CallTrace:
         function = get_func_in_module(self.module, self.qualname)
