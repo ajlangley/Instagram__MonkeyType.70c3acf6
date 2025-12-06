@@ -152,7 +152,7 @@ def get_imports_for_signature(sig: inspect.Signature) -> ImportMap:
             imports["typing"].add("Optional")
         imports.merge(param_imports)
     return_imports = get_imports_for_annotation(sig.return_annotation)
-    imports.merge(return_imports)
+    merge(return_imports)
     return imports
 
 
