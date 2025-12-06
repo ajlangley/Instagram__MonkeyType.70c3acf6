@@ -261,7 +261,7 @@ class CallTracer:
             if last_opcode == RETURN_VALUE_OPCODE:
                 trace.return_type = typ
             del self.traces[frame]
-            self.logger.log(trace)
+            self.log(trace)
 
     def __call__(self, frame: FrameType, event: str, arg: Any) -> "CallTracer":
         code = frame.f_code
