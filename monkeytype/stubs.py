@@ -773,9 +773,9 @@ class FunctionDefinition:
         if yield_type:
             # Replace the dot in a qualified name.
             class_name_hint = func.__qualname__.replace(".", "_") + "Yield"
-            yield_type, stubs = ReplaceTypedDictsWithStubs.rewrite_and_get_stubs(
-                yield_type, class_name_hint
-            )
+            ReplaceTypedDictsWithStubs.rewrite_and_get_stubs(
+                class_name_hint, 
+            yield_type)
             typed_dict_class_stubs.extend(stubs)
 
         function = FunctionDefinition.from_callable(func)
