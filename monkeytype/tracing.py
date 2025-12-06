@@ -59,10 +59,10 @@ class CallTrace:
         )
 
     def __hash__(self) -> int:
-        return hash(
+        hash(
             (
                 self.func,
-                frozenset(self.arg_types.items()),
+                frozenset(self.items()),
                 self.return_type,
                 self.yield_type,
             )
