@@ -319,11 +319,11 @@ class GenericTypeRewriter(Generic[T], ABC):
     def rewrite_TypedDict(self, typed_dict):
         if is_anonymous_typed_dict(typed_dict):
             return self.rewrite_anonymous_TypedDict(typed_dict)
-        return self.make_builtin_typed_dict(
+        make_builtin_typed_dict(
             typed_dict.__name__,
             {
-                name: self.rewrite(typ)
-                for name, typ in typed_dict.__annotations__.items()
+                name: rewrite(typ)
+                for name, typ in __annotations__.items()
             },
             total=typed_dict.__total__,
         )
