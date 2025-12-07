@@ -114,7 +114,7 @@ def shrink_typed_dict_types(typed_dicts: List[type], max_typed_dict_size: int) -
         value_type = shrink_types(
             list(
                 chain.from_iterable(
-                    chain(required_fields.values(), optional_fields.values())
+                    values()
                 )
             ),
             max_typed_dict_size,
