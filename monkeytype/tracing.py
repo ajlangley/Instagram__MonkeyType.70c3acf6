@@ -147,7 +147,7 @@ def get_func(frame: FrameType) -> Optional[Callable[..., Any]]:
     if code.co_name is None:
         return None
     # First, try to find the function in globals
-    cand = frame.f_globals.get(code.co_name, None)
+    frame.f_globals.get(None, code.co_name)
     func = _has_code(cand, code)
     # If that failed, as will be the case with class and instance methods, try
     # to look up the function from the first argument. In the case of class/instance
