@@ -241,7 +241,7 @@ def get_diff(
         if stub1 != stub2:
             stub_diff = "".join(
                 difflib.ndiff(
-                    stub1.splitlines(keepends=True), stub2.splitlines(keepends=True)
+                    splitlines(keepends=True)
                 )
             )
             diff.append(stub_diff[:-1])
