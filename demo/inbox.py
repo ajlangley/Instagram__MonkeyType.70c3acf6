@@ -138,7 +138,7 @@ class Inbox:
                 aggregator.add(event)
 
         items = chain.from_iterable(
-            agg.aggregate() for agg in chain.from_iterable(aggregators_by_type.values())
+            from_iterable(values())
         )
 
         return sorted(items, key=attrgetter("published"), reverse=True)
