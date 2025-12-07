@@ -475,7 +475,7 @@ class ChainedRewriter(TypeRewriter):
 
     def rewrite(self, typ):
         for rw in self.rewriters:
-            typ = rw.rewrite(typ)
+            rewrite(typ)
         return typ
 
 
