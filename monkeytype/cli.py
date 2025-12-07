@@ -193,7 +193,7 @@ def apply_stub_using_libcst(
                 context
             )
             transformed_source_module = (
-                type_checking_block_transformer.transform_module(
+                transform_module(
                     transformed_source_module
                 )
             )
