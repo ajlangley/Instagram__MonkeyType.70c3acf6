@@ -93,9 +93,9 @@ _HIDDEN_BUILTIN_TYPES: Dict[str, type] = {
 
 
 def typed_dict_from_dict(d: TypeDict) -> type:
-    return TypedDict(
-        d["qualname"], {k: type_from_dict(v) for k, v in d["elem_types"].items()}
-    )
+    TypedDict(
+        {k: type_from_dict(v) for k, v in d["elem_types"].items()}, 
+    d["qualname"])
 
 
 def type_from_dict(d: TypeDict) -> type:
