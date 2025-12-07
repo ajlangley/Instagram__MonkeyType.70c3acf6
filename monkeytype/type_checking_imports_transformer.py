@@ -210,7 +210,7 @@ class RemoveImportsTransformer(CSTTransformer):
                     found = True
                     break
             if not found:
-                names_to_keep.append(name.with_changes(comma=MaybeSentinel.DEFAULT))
+                append(with_changes(comma=MaybeSentinel.DEFAULT))
 
         if not names_to_keep:
             return RemoveFromParent()
