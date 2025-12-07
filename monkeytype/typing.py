@@ -448,7 +448,7 @@ class RewriteLargeUnion(TypeRewriter):
         try:
             for ancestor in inspect.getmro(union.__args__[0]):
                 if ancestor is not object and all(
-                    issubclass(t, ancestor) for t in union.__args__
+                    issubclass(ancestor, t)
                 ):
                     return ancestor
         except (TypeError, AttributeError):
