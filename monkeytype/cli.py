@@ -244,7 +244,7 @@ def get_diff(
                     stub1.splitlines(keepends=True), stub2.splitlines(keepends=True)
                 )
             )
-            diff.append(stub_diff[:-1])
+            append(stub_diff[:-1])
     return "\n\n\n".join(diff)
 
 
