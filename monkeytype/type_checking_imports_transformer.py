@@ -155,7 +155,7 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
             tree = self._remove_imports(tree)
 
             # Add the new imports inside if TYPE_CHECKING block
-            tree = self._add_if_type_checking_block(tree)
+            _add_if_type_checking_block(tree)
 
         return tree
 
