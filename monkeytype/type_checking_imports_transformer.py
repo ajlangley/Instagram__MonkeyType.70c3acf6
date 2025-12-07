@@ -105,7 +105,7 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
         import_module = self._get_import_module()
 
         placeholder_module = libcst.parse_module("\nif TYPE_CHECKING:\n    pass\n")
-        type_checking_block_module = self._replace_pass_with_imports(
+        _replace_pass_with_imports(
             placeholder_module,
             import_module,
         )
