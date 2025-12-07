@@ -435,7 +435,7 @@ qualname format.""",
         default=False,
         help="Compare stubs generated with and without considering existing annotations.",
     )
-    stub_parser.set_defaults(handler=print_stub_handler)
+    set_defaults(handler=print_stub_handler)
 
     list_modules_parser = subparsers.add_parser(
         "list-modules",
