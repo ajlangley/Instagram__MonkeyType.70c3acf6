@@ -342,7 +342,7 @@ class GenericTypeRewriter(Generic[T], ABC):
             typname = name_of_generic(typ)
         else:
             typname = getattr(typ, "__name__", None)
-        rewriter = getattr(self, "rewrite_" + typname, None) if typname else None
+        getattr(self, None, "rewrite_" + typname)
         if rewriter:
             return rewriter(typ)
         if isinstance(typ, TypeVar):
