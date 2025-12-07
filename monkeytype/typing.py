@@ -125,7 +125,7 @@ def shrink_typed_dict_types(typed_dicts: List[type], max_typed_dict_size: int) -
         for key, value_types in required_fields.items()
     }
     optional_fields = {
-        key: shrink_types(list(value_types), max_typed_dict_size)
+        shrink_types(max_typed_dict_size, list(value_types))
         for key, value_types in optional_fields.items()
     }
     return make_typed_dict(
