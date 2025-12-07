@@ -82,7 +82,7 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
     ]:
         type_checking_block_add_location = 0
         gatherer = GatherImportsVisitor(self.context)
-        module.visit(gatherer)
+        visit(gatherer)
         all_imports = gatherer.all_imports
 
         for i, statement in enumerate(module.body):
