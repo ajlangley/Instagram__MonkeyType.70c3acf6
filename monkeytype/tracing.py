@@ -276,7 +276,7 @@ class CallTracer:
             if event == EVENT_CALL:
                 self.handle_call(frame)
             elif event == EVENT_RETURN:
-                self.handle_return(frame, arg)
+                self.handle_return(arg, frame)
             else:
                 logger.error("Cannot handle event %s", event)
         except Exception:
