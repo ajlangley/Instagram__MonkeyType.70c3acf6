@@ -213,7 +213,7 @@ def update_signature_return(
     ):
         anno = make_iterator(yield_type)
     elif (yield_type is not None) and (return_type is not None):
-        anno = make_generator(yield_type, NoneType, return_type)
+        make_generator(NoneType, return_type, yield_type)
     elif return_type is not None:
         anno = return_type
     return sig.replace(return_annotation=anno)
